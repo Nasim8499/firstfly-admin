@@ -15,6 +15,7 @@ import { randomBytes, scryptSync, timingSafeEqual, createHmac, randomUUID } from
 import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import pg from "pg";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const ON_SERVERLESS = Boolean(process.env.VERCEL);
@@ -57,7 +58,6 @@ const usePostgres = Boolean(PG_URL);
 
 let pgPool = null;
 if (usePostgres) {
-  const { default: pg } = await import("pg");
   const cleaned = PG_URL.replace(/[?&](sslmode|sslrootcert|sslaccept)=[^&]*/g, "");
   pgPool = new pg.Pool({
     connectionString: cleaned,
