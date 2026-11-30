@@ -1,0 +1,581 @@
+{
+  "agency": {
+    "name": "First Fly International",
+    "owner": "Nasim Siddiki",
+    "email": "hello@firstfly.int",
+    "phone": "+880 1711 000 000",
+    "address": "Gulshan 2, Dhaka, Bangladesh",
+    "since": "2016",
+    "plan": "Studio"
+  },
+  "clients": [
+    {
+      "id": "p1",
+      "name": "Ayesha Rahman",
+      "initials": "AR",
+      "color": "#DCE8FF",
+      "channel": "WhatsApp",
+      "flag": "🇦🇺",
+      "country": "Australia",
+      "msg": "Can you confirm the bank statement requirement?",
+      "time": "9:41 AM",
+      "unread": 2,
+      "status": "In review",
+      "visa": "Visitor visa · 600",
+      "since": "Mar 2026",
+      "email": "ayesha.r@mail.com",
+      "phone": "+880 1711 204 558",
+      "docsDone": 5,
+      "docsTotal": 7
+    },
+    {
+      "id": "p2",
+      "name": "Marco Petrović",
+      "initials": "MP",
+      "color": "#FDEBCB",
+      "channel": "Messenger",
+      "flag": "🇷🇸",
+      "country": "Serbia",
+      "msg": "I have uploaded the insurance document today.",
+      "time": "9:12 AM",
+      "unread": 0,
+      "status": "Submitted",
+      "visa": "Visitor visa · C",
+      "since": "Feb 2026",
+      "email": "m.petrovic@mail.com",
+      "phone": "+381 63 118 7742",
+      "docsDone": 7,
+      "docsTotal": 7
+    },
+    {
+      "id": "p3",
+      "name": "Ivan Volkov",
+      "initials": "IV",
+      "color": "#EFE8FB",
+      "channel": "WhatsApp",
+      "flag": "🇷🇺",
+      "country": "Russia",
+      "msg": "How long does the invitation review usually take?",
+      "time": "8:48 AM",
+      "unread": 1,
+      "status": "New lead",
+      "visa": "Business visa",
+      "since": "Nov 2026",
+      "email": "i.volkov@mail.com",
+      "phone": "+7 916 442 1180",
+      "docsDone": 1,
+      "docsTotal": 7
+    },
+    {
+      "id": "p4",
+      "name": "Zeynep Kaya",
+      "initials": "ZK",
+      "color": "#DDF3E7",
+      "channel": "Web Bot",
+      "flag": "🇹🇷",
+      "country": "Türkiye",
+      "msg": "Interested in the family visitor package.",
+      "time": "8:20 AM",
+      "unread": 3,
+      "status": "New lead",
+      "visa": "Family visitor",
+      "since": "Nov 2026",
+      "email": "z.kaya@mail.com",
+      "phone": "+90 532 774 9901",
+      "docsDone": 0,
+      "docsTotal": 7
+    },
+    {
+      "id": "p5",
+      "name": "Daniel Osei",
+      "initials": "DO",
+      "color": "#FFE3E3",
+      "channel": "WhatsApp",
+      "flag": "🇬🇧",
+      "country": "United Kingdom",
+      "msg": "The appointment slot for Thursday works for me.",
+      "time": "Yesterday",
+      "unread": 0,
+      "status": "Approved",
+      "visa": "Student visa · Tier 4",
+      "since": "Jan 2026",
+      "email": "d.osei@mail.com",
+      "phone": "+44 7700 900 812",
+      "docsDone": 7,
+      "docsTotal": 7
+    },
+    {
+      "id": "p6",
+      "name": "Lin Mei",
+      "initials": "LM",
+      "color": "#E2F4F8",
+      "channel": "Messenger",
+      "flag": "🇨🇦",
+      "country": "Canada",
+      "msg": "Do I need a medical exam for a 6-month stay?",
+      "time": "Yesterday",
+      "unread": 0,
+      "status": "Action needed",
+      "visa": "Visitor visa · TRV",
+      "since": "Oct 2026",
+      "email": "lin.mei@mail.com",
+      "phone": "+1 416 555 0148",
+      "docsDone": 3,
+      "docsTotal": 7
+    },
+    {
+      "id": "p7",
+      "name": "Sofia Rossi",
+      "initials": "SR",
+      "color": "#F3E8FF",
+      "channel": "WhatsApp",
+      "flag": "🇮🇹",
+      "country": "Italy",
+      "msg": "Thank you — received the checklist, very clear.",
+      "time": "Mon",
+      "unread": 0,
+      "status": "In review",
+      "visa": "Schengen · C",
+      "since": "Sep 2026",
+      "email": "s.rossi@mail.com",
+      "phone": "+39 340 118 9922",
+      "docsDone": 4,
+      "docsTotal": 7
+    },
+    {
+      "id": "p8",
+      "name": "Ahmed Al-Farsi",
+      "initials": "AF",
+      "color": "#FFF1D6",
+      "channel": "Web Bot",
+      "flag": "🇦🇪",
+      "country": "United Arab Emirates",
+      "msg": "Is the golden visa consultation still open?",
+      "time": "Mon",
+      "unread": 0,
+      "status": "New lead",
+      "visa": "Golden visa",
+      "since": "Nov 2026",
+      "email": "ahmed.af@mail.com",
+      "phone": "+971 50 448 1120",
+      "docsDone": 0,
+      "docsTotal": 7
+    },
+    {
+      "id": "p9",
+      "name": "Nadia Haddad",
+      "initials": "NH",
+      "color": "#E7F7EE",
+      "channel": "Messenger",
+      "flag": "🇫🇷",
+      "country": "France",
+      "msg": "Can we move my interview to next week?",
+      "time": "Sun",
+      "unread": 0,
+      "status": "Submitted",
+      "visa": "Schengen · D",
+      "since": "Jul 2026",
+      "email": "n.haddad@mail.com",
+      "phone": "+33 6 12 88 44 07",
+      "docsDone": 7,
+      "docsTotal": 7
+    },
+    {
+      "id": "p10",
+      "name": "Kenji Tanaka",
+      "initials": "KT",
+      "color": "#E8EEFF",
+      "channel": "WhatsApp",
+      "flag": "🇯🇵",
+      "country": "Japan",
+      "msg": "Passport renewal is done, sending the new scan.",
+      "time": "Sat",
+      "unread": 0,
+      "status": "Approved",
+      "visa": "Tourist visa",
+      "since": "Jun 2026",
+      "email": "k.tanaka@mail.com",
+      "phone": "+81 90 7712 3348",
+      "docsDone": 6,
+      "docsTotal": 7
+    }
+  ],
+  "threads": {
+    "p1": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "Hi, I need guidance for my Australia visitor visa application.",
+        "time": "9:38 AM"
+      },
+      {
+        "id": "m2",
+        "from": "me",
+        "text": "Of course. I have your file open — you are 5 of 7 documents through. Which part feels unclear?",
+        "time": "9:39 AM"
+      },
+      {
+        "id": "m3",
+        "from": "them",
+        "text": "Can you confirm the bank statement requirement?",
+        "time": "9:41 AM"
+      },
+      {
+        "id": "m4",
+        "from": "them",
+        "text": "My statement is issued monthly, so I want to make sure the 6-month window is accepted.",
+        "time": "9:41 AM"
+      }
+    ],
+    "p2": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "I have uploaded the insurance document today.",
+        "time": "9:10 AM"
+      },
+      {
+        "id": "m2",
+        "from": "me",
+        "text": "Received — that completes your checklist. I'll submit the file this afternoon and confirm the reference number.",
+        "time": "9:12 AM"
+      }
+    ],
+    "p3": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "How long does the invitation review usually take?",
+        "time": "8:46 AM"
+      },
+      {
+        "id": "m2",
+        "from": "me",
+        "text": "For a business invitation we usually see a decision in 10–15 working days. I'll confirm with the consulate before we file.",
+        "time": "8:48 AM"
+      }
+    ],
+    "p4": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "Interested in the family visitor package.",
+        "time": "8:20 AM"
+      },
+      {
+        "id": "m2",
+        "from": "them",
+        "text": "We are four travellers, two adults and two children.",
+        "time": "8:21 AM"
+      }
+    ],
+    "p5": [
+      {
+        "id": "m1",
+        "from": "me",
+        "text": "Great news — your student visa was approved. Passport collection is Thursday.",
+        "time": "Yesterday"
+      },
+      {
+        "id": "m2",
+        "from": "them",
+        "text": "The appointment slot for Thursday works for me.",
+        "time": "Yesterday"
+      }
+    ],
+    "p6": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "Do I need a medical exam for a 6-month stay?",
+        "time": "Yesterday"
+      },
+      {
+        "id": "m2",
+        "from": "me",
+        "text": "For stays under 6 months it is normally not required, but let me verify the current rule for your nationality.",
+        "time": "Yesterday"
+      }
+    ],
+    "p7": [
+      {
+        "id": "m1",
+        "from": "me",
+        "text": "I've sent the Schengen checklist to your email as a PDF.",
+        "time": "Mon"
+      },
+      {
+        "id": "m2",
+        "from": "them",
+        "text": "Thank you — received the checklist, very clear.",
+        "time": "Mon"
+      }
+    ],
+    "p8": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "Is the golden visa consultation still open?",
+        "time": "Mon"
+      }
+    ],
+    "p9": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "Can we move my interview to next week?",
+        "time": "Sun"
+      },
+      {
+        "id": "m2",
+        "from": "me",
+        "text": "Yes — I'll request Tuesday or Wednesday and confirm once the slot is locked.",
+        "time": "Sun"
+      }
+    ],
+    "p10": [
+      {
+        "id": "m1",
+        "from": "them",
+        "text": "Passport renewal is done, sending the new scan.",
+        "time": "Sat"
+      },
+      {
+        "id": "m2",
+        "from": "me",
+        "text": "Perfect, I've replaced the old scan in your vault.",
+        "time": "Sat"
+      }
+    ]
+  },
+  "docs": {
+    "p1": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance",
+      "Bank statement (6 months)",
+      "Employment letter"
+    ],
+    "p2": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance",
+      "Bank statement (6 months)",
+      "Employment letter",
+      "Flight itinerary",
+      "Accommodation proof"
+    ],
+    "p3": [
+      "Passport (bio page)"
+    ],
+    "p4": [],
+    "p5": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance",
+      "Bank statement (6 months)",
+      "Employment letter",
+      "Flight itinerary",
+      "Accommodation proof"
+    ],
+    "p6": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance"
+    ],
+    "p7": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance",
+      "Bank statement (6 months)"
+    ],
+    "p8": [],
+    "p9": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance",
+      "Bank statement (6 months)",
+      "Employment letter",
+      "Flight itinerary",
+      "Accommodation proof"
+    ],
+    "p10": [
+      "Passport (bio page)",
+      "Photo — 35 × 45 mm",
+      "Travel insurance",
+      "Bank statement (6 months)",
+      "Employment letter",
+      "Flight itinerary"
+    ]
+  },
+  "notes": {
+    "p1": [
+      "Prefers WhatsApp after 6pm.",
+      "Needs the 6-month statement window confirmed before filing."
+    ]
+  },
+  "invoices": {
+    "p1": {
+      "amount": 480,
+      "status": "Due",
+      "issued": "Mar 4"
+    },
+    "p2": {
+      "amount": 620,
+      "status": "Paid",
+      "issued": "Feb 18"
+    },
+    "p3": {
+      "amount": 350,
+      "status": "Due",
+      "issued": "Nov 2"
+    },
+    "p5": {
+      "amount": 890,
+      "status": "Paid",
+      "issued": "Jan 12"
+    },
+    "p6": {
+      "amount": 540,
+      "status": "Due",
+      "issued": "Oct 28"
+    },
+    "p7": {
+      "amount": 420,
+      "status": "Paid",
+      "issued": "Sep 30"
+    },
+    "p9": {
+      "amount": 760,
+      "status": "Paid",
+      "issued": "Jul 21"
+    },
+    "p10": {
+      "amount": 300,
+      "status": "Paid",
+      "issued": "Jun 9"
+    }
+  },
+  "automations": [
+    {
+      "id": "a1",
+      "title": "Auto reply — WhatsApp welcome",
+      "sub": "Answers first messages in under 30 seconds",
+      "icon": "chat",
+      "on": true,
+      "runs": 128
+    },
+    {
+      "id": "a2",
+      "title": "Case status update",
+      "sub": "Notifies the client when the status changes",
+      "icon": "check",
+      "on": true,
+      "runs": 74
+    },
+    {
+      "id": "a3",
+      "title": "Follow-up reminder",
+      "sub": "Reminds the caseworker after 3 quiet days",
+      "icon": "calendar",
+      "on": false,
+      "runs": 0
+    },
+    {
+      "id": "a4",
+      "title": "Document checklist",
+      "sub": "Flags missing items before submission",
+      "icon": "file",
+      "on": true,
+      "runs": 96
+    }
+  ],
+  "activities": [
+    {
+      "icon": "check",
+      "title": "Daniel Osei approved",
+      "meta": "United Kingdom · Student visa",
+      "time": "2h ago"
+    },
+    {
+      "icon": "file",
+      "title": "Marco Petrović uploaded insurance",
+      "meta": "Serbia · 7 of 7 documents",
+      "time": "3h ago"
+    },
+    {
+      "icon": "chat",
+      "title": "3 new WhatsApp threads",
+      "meta": "Unassigned · needs triage",
+      "time": "5h ago"
+    },
+    {
+      "icon": "plane",
+      "title": "Nadia Haddad interview moved",
+      "meta": "France · rescheduled to Tue",
+      "time": "Yesterday"
+    }
+  ],
+  "countries": [
+    {
+      "flag": "🇦🇺",
+      "name": "Australia",
+      "region": "Oceania",
+      "types": "Visitor · Student · Skilled",
+      "apps": 84
+    },
+    {
+      "flag": "🇷🇸",
+      "name": "Serbia",
+      "region": "Europe",
+      "types": "Visitor · Business",
+      "apps": 62
+    },
+    {
+      "flag": "🇷🇺",
+      "name": "Russia",
+      "region": "Europe",
+      "types": "Business · Tourist",
+      "apps": 51
+    },
+    {
+      "flag": "🇹🇷",
+      "name": "Türkiye",
+      "region": "Europe / Asia",
+      "types": "Tourist · Family",
+      "apps": 47
+    },
+    {
+      "flag": "🇨🇦",
+      "name": "Canada",
+      "region": "North America",
+      "types": "Visitor · Study permit",
+      "apps": 39
+    },
+    {
+      "flag": "🇬🇧",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "types": "Student · Visitor",
+      "apps": 35
+    },
+    {
+      "flag": "🇮🇹",
+      "name": "Italy",
+      "region": "Europe (Schengen)",
+      "types": "Schengen C · D",
+      "apps": 28
+    },
+    {
+      "flag": "🇯🇵",
+      "name": "Japan",
+      "region": "Asia",
+      "types": "Tourist · Business",
+      "apps": 21
+    }
+  ],
+  "meta": {
+    "version": 1
+  },
+  "appts": {}
+}

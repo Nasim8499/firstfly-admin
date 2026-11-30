@@ -1,0 +1,26 @@
+{
+  "name": "First Fly — Visa Agency CRM",
+  "short_name": "First Fly",
+  "description": "A calm, glass-clear workspace for visa agencies: clients, cases, documents and conversations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F6F2EA",
+  "theme_color": "#F6F2EA",
+  "categories": ["business", "productivity"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Inbox", "short_name": "Inbox", "url": "/?screen=inbox", "description": "Client conversations" },
+    { "name": "Visa CRM", "short_name": "CRM", "url": "/?screen=crm", "description": "Clients and cases" },
+    { "name": "Reports", "short_name": "Reports", "url": "/?screen=reports", "description": "Agency insights" }
+  ]
+}
