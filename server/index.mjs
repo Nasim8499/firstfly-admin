@@ -52,32 +52,77 @@ const seed = () => {
   };
 };
 
+const PG_URL = process.env.POSTGRES_URL || process.env.DATABASE_URL || "";
+const usePostgres = Boolean(PG_URL);
+
+let pgPool = null;
+if (usePostgres) {
+  const { default: pg } = await import("pg");
+  const cleaned = PG_URL.replace(/[?&](sslmode|sslrootcert|sslaccept)=[^&]*/g, "");
+  pgPool = new pg.Pool({
+    connectionString: cleaned,
+    ssl: /localhost|127\.0\.0\.1/.test(cleaned) ? undefined : { rejectUnauthorized: false },
+    max: 4,
+  });
+  await pgPool.query(
+    "create table if not exists firstfly_store (id text primary key, data jsonb not null, updated_at timestamptz not null default now())",
+  );
+}
+
 let db;
-try {
-  db = existsSync(DB_PATH) ? JSON.parse(readFileSync(DB_PATH, "utf8")) : seed();
-} catch (err) {
-  console.error("db unreadable, reseeding:", err.message);
-  db = seed();
+if (usePostgres) {
+  try {
+    const { rows } = await pgPool.query("select data from firstfly_store where id = 'main'");
+    db = rows[0]?.data || seed();
+  } catch (err) {
+    console.error("postgres load failed, seeding:", err.message);
+    db = seed();
+  }
+} else {
+  try {
+    db = existsSync(DB_PATH) ? JSON.parse(readFileSync(DB_PATH, "utf8")) : seed();
+  } catch (err) {
+    console.error("db unreadable, reseeding:", err.message);
+    db = seed();
+  }
 }
 if (!db.meta?.secret) db.meta = { ...(db.meta || {}), secret: randomBytes(32).toString("hex") };
 const SECRET = process.env.SESSION_SECRET || db.meta.secret;
 
 let saveTimer = null;
+let pendingWrite = Promise.resolve();
+
+function persist() {
+  const snapshot = JSON.stringify(db);
+  if (usePostgres) {
+    pendingWrite = pendingWrite
+      .then(() =>
+        pgPool.query(
+          "insert into firstfly_store (id, data, updated_at) values ('main', $1::jsonb, now()) " +
+            "on conflict (id) do update set data = $1::jsonb, updated_at = now()",
+          [snapshot],
+        ),
+      )
+      .catch((err) => console.error("postgres save failed:", err.message));
+    return pendingWrite;
+  }
+  const tmp = `${DB_PATH}.${process.pid}.tmp`;
+  writeFileSync(tmp, snapshot);
+  renameSync(tmp, DB_PATH);
+  return Promise.resolve();
+}
+
 function save() {
   if (saveTimer) return;
   saveTimer = setTimeout(() => {
     saveTimer = null;
-    const tmp = `${DB_PATH}.${process.pid}.tmp`;
-    writeFileSync(tmp, JSON.stringify(db));
-    renameSync(tmp, DB_PATH);
+    persist();
   }, 40);
 }
 function saveNow() {
-  const tmp = `${DB_PATH}.${process.pid}.tmp`;
-  writeFileSync(tmp, JSON.stringify(db));
-  renameSync(tmp, DB_PATH);
+  return persist();
 }
-saveNow();
+await saveNow();
 
 /* -------------------------------------------------------------- passwords */
 const hashPassword = (pw) => {
