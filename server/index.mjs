@@ -58,12 +58,17 @@ const usePostgres = Boolean(PG_URL);
 
 let pgPool = null;
 if (usePostgres) {
-  const cleaned = PG_URL.replace(/[?&](sslmode|sslrootcert|sslaccept)=[^&]*/g, "");
+  const parsed = new URL(PG_URL);
+  parsed.searchParams.delete("sslmode");
+  parsed.searchParams.delete("sslrootcert");
+  parsed.searchParams.delete("sslaccept");
+  const cleaned = parsed.toString();
   pgPool = new pg.Pool({
     connectionString: cleaned,
     ssl: /localhost|127\.0\.0\.1/.test(cleaned) ? undefined : { rejectUnauthorized: false },
     max: 4,
   });
+  console.log("postgres target", parsed.hostname, parsed.pathname, parsed.searchParams.toString());
   await pgPool.query(
     "create table if not exists firstfly_store (id text primary key, data jsonb not null, updated_at timestamptz not null default now())",
   );
