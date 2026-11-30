@@ -69,25 +69,30 @@ if (usePostgres) {
   );
 }
 
-let db;
-if (usePostgres) {
-  try {
-    const { rows } = await pgPool.query("select data from firstfly_store where id = 'main'");
-    db = rows[0]?.data || seed();
-  } catch (err) {
-    console.error("postgres load failed, seeding:", err.message);
-    db = seed();
+let db = seed();
+
+/** Loads the stored document once; the serverless handler awaits this. */
+async function initStore() {
+  if (usePostgres) {
+    try {
+      const { rows } = await pgPool.query("select data from firstfly_store where id = 'main'");
+      if (rows[0]?.data) db = rows[0].data;
+    } catch (err) {
+      console.error("postgres load failed, seeding:", err.message);
+    }
+  } else {
+    try {
+      if (existsSync(DB_PATH)) db = JSON.parse(readFileSync(DB_PATH, "utf8"));
+    } catch (err) {
+      console.error("db unreadable, reseeding:", err.message);
+    }
   }
-} else {
-  try {
-    db = existsSync(DB_PATH) ? JSON.parse(readFileSync(DB_PATH, "utf8")) : seed();
-  } catch (err) {
-    console.error("db unreadable, reseeding:", err.message);
-    db = seed();
-  }
+  if (!db.meta?.secret) db.meta = { ...(db.meta || {}), secret: randomBytes(32).toString("hex") };
+  return db;
 }
-if (!db.meta?.secret) db.meta = { ...(db.meta || {}), secret: randomBytes(32).toString("hex") };
-const SECRET = process.env.SESSION_SECRET || db.meta.secret;
+const ready = initStore();
+let SECRET = process.env.SESSION_SECRET || randomBytes(32).toString("hex");
+ready.then(() => { SECRET = process.env.SESSION_SECRET || db.meta.secret; });
 
 let saveTimer = null;
 let pendingWrite = Promise.resolve();
@@ -122,7 +127,7 @@ function save() {
 function saveNow() {
   return persist();
 }
-await saveNow();
+ready.then(() => saveNow());
 
 /* -------------------------------------------------------------- passwords */
 const hashPassword = (pw) => {
@@ -430,12 +435,14 @@ app.use((err, _req, res, _next) => {
 });
 
 if (!ON_SERVERLESS) {
-  server.listen(PORT, "0.0.0.0", () =>
-    console.log(`✓ First Fly API on http://0.0.0.0:${PORT}  (users: ${db.users.length}, clients: ${db.state.roster?.length ?? 0})`),
+  ready.then(() =>
+    server.listen(PORT, "0.0.0.0", () =>
+      console.log(`✓ First Fly API on http://0.0.0.0:${PORT}  (users: ${db.users.length}, clients: ${db.state.roster?.length ?? 0})`),
+    ),
   );
 }
 
-export { app, saveNow, db };
+export { app, saveNow, db, ready };
 
 process.on("SIGTERM", () => { saveNow(); process.exit(0); });
 process.on("SIGINT", () => { saveNow(); process.exit(0); });
