@@ -1517,3 +1517,22 @@ input, select, textarea { font-size: max(16px, 1em); } /* stops iOS Safari zoom-
 @media (prefers-reduced-transparency: reduce) {
   .appCard, .authCard, .barCard, .apptCard, .tabbar, .appbar { backdrop-filter: none; background: #fff !important; }
 }
+
+/* --- auto-sliding banner with infographic art --- */
+.hero { position: relative; overflow: hidden; padding-bottom: 44px; }
+.heroBody { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
+.heroCopy { min-width: 0; }
+.heroArt { width: 108px; height: 76px; flex: none; opacity: .95; }
+.heroDots { gap: 6px; }
+.heroDots button {
+  width: 7px; height: 7px; min-height: 7px; padding: 0; border-radius: 999px;
+  background: rgba(255,255,255,.45); position: relative; overflow: hidden;
+  transition: width .3s var(--spring), background .3s ease;
+}
+.heroDots button.sel { width: 22px; background: rgba(255,255,255,.55); }
+.heroDots button i { position: absolute; inset: 0; border-radius: 999px; background: #fff; display: block; }
+.heroProgress {
+  position: absolute; left: 16px; right: 16px; bottom: 10px; height: 2px; border-radius: 2px;
+  background: rgba(255,255,255,.22); overflow: hidden; z-index: 2;
+}
+.heroProgress span { display: block; height: 100%; width: 100%; transform-origin: left center; background: rgba(255,255,255,.9); border-radius: 2px; }

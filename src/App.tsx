@@ -91,6 +91,82 @@ function ComplianceNote() {
   );
 }
 
+/* ---------------------------------------------------------- hero artwork */
+/** Small infographic per banner slide: sparkline, bars, donut, trend, rings. */
+function HeroArt({ kind }: { kind: string }) {
+  const stroke = "rgba(255,255,255,.92)";
+  if (kind === "bars") {
+    const bars = [42, 66, 54, 82, 71, 94];
+    return (
+      <svg className="heroArt" viewBox="0 0 120 84" aria-hidden="true">
+        {bars.map((h, i) => (
+          <motion.rect
+            key={i}
+            x={8 + i * 18}
+            width="11"
+            rx="5.5"
+            fill={i === bars.length - 1 ? "rgba(255,255,255,.98)" : "rgba(255,255,255,.42)"}
+            initial={{ height: 0, y: 78 }}
+            animate={{ height: h, y: 78 - h }}
+            transition={{ delay: i * 0.06, duration: 0.5, ease: [0.34, 1.4, 0.5, 1] }}
+          />
+        ))}
+      </svg>
+    );
+  }
+  if (kind === "donut") {
+    return (
+      <svg className="heroArt" viewBox="0 0 120 84" aria-hidden="true">
+        <circle cx="60" cy="42" r="30" fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="11" />
+        <motion.circle
+          cx="60" cy="42" r="30" fill="none" stroke={stroke} strokeWidth="11" strokeLinecap="round"
+          strokeDasharray={2 * Math.PI * 30}
+          initial={{ strokeDashoffset: 2 * Math.PI * 30 }}
+          animate={{ strokeDashoffset: 2 * Math.PI * 30 * 0.32 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          transform="rotate(-90 60 42)"
+        />
+        <circle cx="60" cy="42" r="4" fill="rgba(255,255,255,.9)" />
+      </svg>
+    );
+  }
+  if (kind === "line") {
+    return (
+      <svg className="heroArt" viewBox="0 0 120 84" aria-hidden="true">
+        <motion.path
+          d="M8 66 L32 52 L54 58 L76 34 L98 24 L112 14"
+          fill="none" stroke={stroke} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"
+          initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, ease: "easeInOut" }}
+        />
+        {[[8,66],[32,52],[54,58],[76,34],[98,24],[112,14]].map(([x,y],i) => (
+          <motion.circle key={i} cx={x} cy={y} r="2.6" fill="#fff"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 + i * 0.1 }} />
+        ))}
+      </svg>
+    );
+  }
+  if (kind === "rings") {
+    return (
+      <svg className="heroArt" viewBox="0 0 120 84" aria-hidden="true">
+        {[14, 24, 34].map((r, i) => (
+          <motion.circle key={r} cx="60" cy="42" r={r} fill="none" stroke={`rgba(255,255,255,${0.55 - i * 0.13})`} strokeWidth="2.2"
+            initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: i * 0.12, duration: 0.5 }} />
+        ))}
+        <motion.circle cx="60" cy="42" r="6" fill="#fff"
+          animate={{ scale: [1, 1.18, 1] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }} />
+      </svg>
+    );
+  }
+  return (
+    <svg className="heroArt" viewBox="0 0 120 84" aria-hidden="true">
+      <motion.path d="M18 62 L42 40 L64 50 L92 22" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round"
+        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9 }} />
+      <motion.circle cx="92" cy="22" r="4.5" fill="#fff" animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 2, repeat: Infinity }} />
+      <circle cx="18" cy="62" r="3" fill="rgba(255,255,255,.6)" />
+    </svg>
+  );
+}
+
 function Workspace() {
   const session = useAuth();
   /* ---------- persisted (server-backed) ---------- */
@@ -482,10 +558,21 @@ function Workspace() {
   );
 
   const heroSlides = [
-    { t: agency.name, s: "Your global visa partner · since 2016", tag: "AGENCY OVERVIEW" },
-    { t: "Every case, in view.", s: `${metrics.apps} active files · ${unreadTotal} unread messages`, tag: "TODAY" },
-    { t: `${metrics.approved} approvals this cycle.`, s: "Keep the momentum — 3 follow-ups are due today.", tag: "PIPELINE" },
+    { tag: "AGENCY OVERVIEW", t: agency.name, s: "Your global visa partner · every case, every message, one glass workspace.", cta: "Open profile", to: "settings" as ScreenId, kind: "spark" },
+    { tag: "VISA CRM", t: `${metrics.apps} active files in view`, s: `${roster.length} clients tracked · ${metrics.approved} approved this cycle`, cta: "Open CRM", to: "crm" as ScreenId, kind: "bars" },
+    { tag: "INBOX", t: `${unreadTotal} unread conversations`, s: "WhatsApp, Messenger and the client portal land in one thread list.", cta: "Open inbox", to: "inbox" as ScreenId, kind: "donut" },
+    { tag: "REPORTS", t: "Approvals trending up", s: "Period-over-period analytics with one-tap CSV export.", cta: "Open reports", to: "reports" as ScreenId, kind: "line" },
+    { tag: "AUTOMATION", t: "Follow-ups run themselves", s: "Event-driven reminders, checklists and an execution ledger.", cta: "Open automation", to: "automation" as ScreenId, kind: "rings" },
   ];
+
+  const [heroPaused, setHeroPaused] = useState(false);
+  useEffect(() => {
+    if (heroPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setSlide((i) => (i + 1) % heroSlides.length), 5400);
+    return () => window.clearInterval(timer);
+  }, [heroPaused, heroSlides.length]);
+
 
   const HomeScreen = (
     <motion.div key="home" initial={{ opacity: 0, x: 14 * dir.current }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.26 }} className="page">
@@ -503,27 +590,63 @@ function Workspace() {
 
       <div
         className="hero"
-        onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+        onPointerEnter={() => setHeroPaused(true)}
+        onPointerLeave={() => setHeroPaused(false)}
+        onTouchStart={(e) => { setHeroPaused(true); setTouchX(e.touches[0].clientX); }}
         onTouchEnd={(e) => {
           const dx = e.changedTouches[0].clientX - touchX;
-          if (Math.abs(dx) > 45) setSlide((slide + 1) % heroSlides.length);
+          if (Math.abs(dx) > 45) setSlide((slide + (dx < 0 ? 1 : heroSlides.length - 1)) % heroSlides.length);
+          setHeroPaused(false);
         }}
-        onClick={() => setSlide((slide + 1) % heroSlides.length)}
       >
         <div className="heroTop">
           <span className="heroTag"><Sparkles size={11} /> {heroSlides[slide].tag}</span>
           <span className="heroPage">0{slide + 1} / 0{heroSlides.length}</span>
         </div>
+
         <AnimatePresence mode="wait">
-          <motion.div key={slide} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }} transition={{ duration: 0.18 }}>
-            <h2>{heroSlides[slide].t}</h2>
-            <p>{heroSlides[slide].s}</p>
+          <motion.div
+            key={slide}
+            initial={{ opacity: 0, y: 10, filter: "blur(3px)" }}
+            animate={{ opacity: 1, y: 0, filter: "none" }}
+            exit={{ opacity: 0, y: -8, filter: "blur(3px)" }}
+            transition={{ duration: 0.34, ease: [0.34, 1.3, 0.5, 1] }}
+            className="heroBody"
+          >
+            <div className="heroCopy">
+              <h2>{heroSlides[slide].t}</h2>
+              <p>{heroSlides[slide].s}</p>
+            </div>
+            <HeroArt kind={heroSlides[slide].kind} />
           </motion.div>
         </AnimatePresence>
-        <button className="heroLink" onClick={(e) => { e.stopPropagation(); go("settings"); }}>View profile <ChevronRight size={14} /></button>
-        <Plane className="heroPlane" size={92} strokeWidth={1.1} />
+
+        <button
+          className="heroLink"
+          onClick={(e) => { e.stopPropagation(); go(heroSlides[slide].to); }}
+        >
+          {heroSlides[slide].cta} <ChevronRight size={14} />
+        </button>
         <div className="heroGlow" />
-        <div className="heroDots">{heroSlides.map((_, i) => <i key={i} className={slide === i ? "sel" : ""} />)}</div>
+        <div className="heroDots">
+          {heroSlides.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Slide ${i + 1}`}
+              onClick={(e) => { e.stopPropagation(); setSlide(i); }}
+              className={slide === i ? "sel" : ""}
+            >
+              {slide === i && <motion.i layoutId="heroDot" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+            </button>
+          ))}
+        </div>
+        <div className="heroProgress" key={`p-${slide}-${heroPaused}`}>
+          <motion.span
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: heroPaused ? 0.35 : 1 }}
+            transition={{ duration: heroPaused ? 0.3 : 5.2, ease: "linear" }}
+          />
+        </div>
       </div>
 
       {nextAppt && (
