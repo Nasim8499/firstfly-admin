@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/data.ts","./src/gate.tsx","./src/live.ts","./src/main.tsx","./src/ui.tsx","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/Wordmark.tsx","./src/data.ts","./src/gate.tsx","./src/live.ts","./src/main.tsx","./src/ui.tsx","./vite.config.ts"],"version":"5.9.3"}

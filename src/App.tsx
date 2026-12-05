@@ -6,6 +6,7 @@ import {
   useAdminData, useAuth, useLive, useServerStats, useTyping, sendTyping, type AuditEntry, type Role, type SessionUser,
   startPolling,
 } from "./live";
+import { Wordmark } from "./Wordmark";
 import {
   Home, MessageCircle, Users, BarChart3, Bell, Search, Plus, ChevronRight, Globe, FileText,
   CheckCircle2, Plane, Menu, Phone, Paperclip, Send, ArrowLeft, MoreHorizontal, CalendarDays, Zap,
@@ -1740,7 +1741,7 @@ function Workspace() {
               {screen === "home" ? (
                 <button onClick={() => go("home")} style={{ display: "flex", alignItems: "center", gap: 7, paddingLeft: 6 }}>
                   <span className="brandmark"><Plane size={15} /></span>
-                  <span className="brandText">visa<span>motion</span></span>
+                  <Wordmark size={16} />
                 </button>
               ) : screen === "profile" || screen === "automation" ? (
                 <button className="navIcon" aria-label="Back" onClick={() => go(screen === "profile" ? "crm" : "settings", -1)}>

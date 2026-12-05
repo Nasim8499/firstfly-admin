@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Eye, EyeOff, Globe2, Lock, Mail, Plane, ShieldCheck, Sparkles, User } from "lucide-react";
 import { api, auth, signIn, signUp, useAuth } from "./live";
+import { Wordmark } from "./Wordmark";
 import { haptic } from "./ui";
 
 /* ---------------------------------------------------------------- splash */
@@ -46,14 +47,14 @@ export function Splash({ intro = false }: { intro?: boolean }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.32, duration: 0.5 }}
         >
-          first<span>fly</span>
+          <Wordmark size={34} tone="light" />
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          VisaMOTion
+          Visa Agency Workspace
         </motion.p>
         <motion.div className="splashBar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
           <motion.i
@@ -152,7 +153,7 @@ export function AuthScreen({ onIntroDone }: { onIntroDone?: () => void }) {
           </span>
           <div>
             <b>
-              first<span>fly</span>
+              <Wordmark size={34} tone="light" />
             </b>
             <small>VisaMOTion</small>
           </div>
