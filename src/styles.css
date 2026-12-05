@@ -12,7 +12,7 @@ body {
     "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background: #ece7dd;
+  background: #ffffff;
   overflow-x: hidden;
 }
 
@@ -23,8 +23,8 @@ img { display: block; max-width: 100%; }
 
 /* ============================ tokens ============================ */
 .stage {
-  --bg: #f3efe7;
-  --bg2: #eee8dd;
+  --bg: #ffffff;
+  --bg2: #f7f9ff;
   --card: #ffffff;
   --cardA: rgba(255, 255, 255, 0.88);
   --fill: rgba(118, 118, 128, 0.12);
@@ -39,7 +39,7 @@ img { display: block; max-width: 100%; }
   --green: #17935f;
   --amber: #b7791f;
   --red: #e0352b;
-  --navA: rgba(243, 239, 231, 0.8);
+  --navA: rgba(247, 249, 255, 0.8);
   --cardShadow: 0 1px 2px rgba(24, 30, 45, 0.045), 0 6px 20px -12px rgba(24, 30, 45, 0.14);
 
   min-height: 100vh;
@@ -48,7 +48,7 @@ img { display: block; max-width: 100%; }
     radial-gradient(1100px 560px at 4% -8%, #e7edfd 0%, transparent 58%),
     radial-gradient(880px 480px at 98% 2%, #f6e7d7 0%, transparent 54%),
     radial-gradient(760px 560px at 62% 102%, #e4efe7 0%, transparent 58%),
-    linear-gradient(180deg, #f7f4ee, #ece7dd);
+    linear-gradient(180deg, #f7f4ee, #ffffff);
   padding-bottom: 40px;
 }
 
@@ -80,8 +80,8 @@ img { display: block; max-width: 100%; }
 }
 
 .phone {
-  --bg: #f3efe7;
-  --bg2: #eee8dd;
+  --bg: #ffffff;
+  --bg2: #f7f9ff;
   --card: #ffffff;
   --cardA: rgba(255, 255, 255, 0.88);
   --fill: rgba(118, 118, 128, 0.12);
@@ -96,7 +96,7 @@ img { display: block; max-width: 100%; }
   --green: #17935f;
   --amber: #b7791f;
   --red: #e0352b;
-  --navA: rgba(243, 239, 231, 0.8);
+  --navA: rgba(247, 249, 255, 0.8);
   --cardShadow: 0 1px 2px rgba(24, 30, 45, 0.045), 0 6px 20px -12px rgba(24, 30, 45, 0.14);
 
   position: relative; width: 390px; height: 844px; border-radius: 54px; overflow: hidden;
@@ -1238,7 +1238,7 @@ button.row > .rowText, button.ownerRow > div { min-width: 0; }
 .authWrap {
   position: fixed; inset: 0; z-index: 190; overflow: auto;
   display: flex; align-items: center; justify-content: center; gap: 56px;
-  padding: 40px 24px; background: radial-gradient(120% 80% at 12% 0%, #f7f3ea 0%, #efe9dd 55%, #e6dfd0 100%);
+  padding: 40px 24px; background: radial-gradient(120% 80% at 12% 0%, #ffffff 0%, #efe9dd 55%, #e6dfd0 100%);
 }
 .authWrap::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;

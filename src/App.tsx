@@ -1740,7 +1740,7 @@ function Workspace() {
               {screen === "home" ? (
                 <button onClick={() => go("home")} style={{ display: "flex", alignItems: "center", gap: 7, paddingLeft: 6 }}>
                   <span className="brandmark"><Plane size={15} /></span>
-                  <span className="brandText">first<span>fly</span></span>
+                  <span className="brandText">visa<span>motion</span></span>
                 </button>
               ) : screen === "profile" || screen === "automation" ? (
                 <button className="navIcon" aria-label="Back" onClick={() => go(screen === "profile" ? "crm" : "settings", -1)}>
