@@ -470,3 +470,41 @@ export function useServerStats() {
 export async function hardRefresh() {
   await rehydrate();
 }
+
+/* ------------------------------------------------- polling (no-websocket) */
+/**
+ * Hosts without a WebSocket channel (Vercel serverless) still need cross-device
+ * freshness. This polls the bootstrap document on a slow cadence and only when
+ * the socket is not open, so realtime hosts keep their instant path.
+ */
+const POLL_MS = 30000;
+let pollTimer: number | undefined;
+let pollBusy = false;
+
+export function startPolling() {
+  if (pollTimer) return;
+  pollTimer = window.setInterval(async () => {
+    if (pollBusy) return;
+    if (!auth.user || socket?.readyState === 1) return;
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+    pollBusy = true;
+    try {
+      const data = await api.bootstrap();
+      for (const [key, value] of Object.entries(data.state || {})) write(key, value);
+      adminUsers.list = data.users || [];
+      adminUsers.audit = data.audit || [];
+      emitAdmin();
+      auth.lastSaved = Date.now();
+      emitAuth();
+    } catch {
+      /* transient; the next tick retries */
+    } finally {
+      pollBusy = false;
+    }
+  }, POLL_MS);
+}
+
+export function stopPolling() {
+  if (pollTimer) window.clearInterval(pollTimer);
+  pollTimer = undefined;
+}

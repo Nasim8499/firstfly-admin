@@ -4,6 +4,7 @@ import { AuthScreen, Splash } from "./gate";
 import {
   api, auth, adminUsers, hardRefresh, rehydrate, setErrorHandler, signOut,
   useAdminData, useAuth, useLive, useServerStats, useTyping, sendTyping, type AuditEntry, type Role, type SessionUser,
+  startPolling,
 } from "./live";
 import {
   Home, MessageCircle, Users, BarChart3, Bell, Search, Plus, ChevronRight, Globe, FileText,
@@ -76,6 +77,19 @@ function smoothPath(pts: number[], w = 320, h = 130) {
 
 /* ==================================================================== */
 
+function ComplianceNote() {
+  return (
+    <div className="vm-compliance" role="note">
+      <ShieldCheck size={15} style={{ flex: "none", marginTop: 1 }} />
+      <span>
+        <strong>Visa decisions are made by government authorities.</strong> VisaMOTion prepares and tracks
+        applications; approval, timing and outcomes are decided solely by the relevant embassy, consulate or
+        immigration authority.
+      </span>
+    </div>
+  );
+}
+
 function Workspace() {
   const session = useAuth();
   /* ---------- persisted (server-backed) ---------- */
@@ -95,7 +109,7 @@ function Workspace() {
   const [appts, setAppts] = useLive<Record<string, { date: string; time: string }>>("appts", {});
   const [archived, setArchived] = useLive<string[]>("archived", []);
   const [agency, setAgency] = useLive("agency", {
-    name: "First Fly International",
+    name: "VisaMOTion",
     owner: "Nasim Siddiki",
     email: "nasim@firstfly.travel",
     phone: "+880 1711 000 000",
@@ -1076,7 +1090,7 @@ function Workspace() {
     [CreditCard, "Billing & invoices", `${money(outstanding)} outstanding`, "si-amber", () => go("reports")],
     [ShieldCheck, "Security & privacy", "Roles, access and audit", "si-slate", () => setSheet("security")],
     [Headphones, "Help & support", "Guides and contact", "si-blue", () => setSheet("help")],
-    [Smartphone, "Install app", "Add First Fly to your home screen", "si-green", () => setSheet("install")],
+    [Smartphone, "Install app", "Add VisaMOTion to your home screen", "si-green", () => setSheet("install")],
     [RotateCcw, "Data & sample content", "Restore the demo workspace", "si-slate", () => setSheet("data")],
   ];
 
@@ -1107,7 +1121,7 @@ function Workspace() {
         </button>
       </Card>
 
-      <Group header="Agency workspace" footer={`First Fly v1.0.0 · ${online ? "online" : "offline"} · ${roster.length} clients`}>
+      <Group header="Agency workspace" footer={`VisaMOTion v1.1.0 · ${online ? "online" : "offline"} · ${roster.length} clients`}>
         {settingRows.map(([I, t, s, cls, fn]) => (
           <button className="row" key={t} onClick={() => { haptic(); fn(); }}>
             <div className={`settingIcon ${cls}`}><I size={17} /></div>
@@ -1142,7 +1156,7 @@ function Workspace() {
         </button>
       </Group>
 
-      <button className="installBtn" onClick={() => setSheet("install")}><Smartphone size={17} /> Install First Fly <span>PWA</span></button>
+      <button className="installBtn" onClick={() => setSheet("install")}><Smartphone size={17} /> Install VisaMOTion <span>PWA</span></button>
       <div className="versionNote">Synced to the agency server · v2.0.0</div>
     </motion.div>
   );
@@ -1279,7 +1293,7 @@ function Workspace() {
         <button className="btn wide" onClick={() => copy("hello@firstfly.travel")}><Mail size={15} /> Copy support email</button>
       </Sheet>
 
-      <Sheet open={sheet === "install"} onClose={() => setSheet(null)} title="Install First Fly" detent="medium">
+      <Sheet open={sheet === "install"} onClose={() => setSheet(null)} title="Install VisaMOTion" detent="medium">
         <p className="sheetLead">Install this app for a full-screen, offline-capable experience.</p>
         <div className="installSteps">
           <div><b>iPhone / iPad</b><small>Share <ChevronRight size={11} /> Add to Home Screen</small></div>
@@ -1756,6 +1770,7 @@ function Workspace() {
             </motion.div>
           </div>
         )}
+        {!fullBleed && <ComplianceNote />}
         {content}
       </div>
 
@@ -1893,6 +1908,7 @@ export default function App() {
 
   useEffect(() => {
     void rehydrate();
+    startPolling();
     if (!intro) return;
     const t = window.setTimeout(() => {
       setIntro(false);

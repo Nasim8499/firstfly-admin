@@ -53,7 +53,7 @@ export function Splash({ intro = false }: { intro?: boolean }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          First Fly International
+          VisaMOTion
         </motion.p>
         <motion.div className="splashBar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
           <motion.i
@@ -154,7 +154,7 @@ export function AuthScreen({ onIntroDone }: { onIntroDone?: () => void }) {
             <b>
               first<span>fly</span>
             </b>
-            <small>First Fly International</small>
+            <small>VisaMOTion</small>
           </div>
         </div>
 

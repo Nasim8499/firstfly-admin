@@ -1345,3 +1345,175 @@ button.row > .rowText, button.ownerRow > div { min-width: 0; }
 @media (min-width: 1920px) {
   .stage { max-width: 1680px; margin: 0 auto; }
 }
+
+/* ==========================================================================
+   VisaMOTion — iOS 26 Liquid Glass refresh
+   Pure-white canvas, #007AFF / #7A5CFA accents, 20px cards, glossy specular
+   rims, spring motion, native-app scrolling and 44px tap targets.
+   Appended last so it layers over the base system without changing layout.
+   ========================================================================== */
+
+.stage {
+  --bg: #ffffff;
+  --bg2: #f7f9ff;
+  --card: #ffffff;
+  --cardA: rgba(255, 255, 255, 0.9);
+  --fill: rgba(118, 118, 128, 0.10);
+  --fill2: rgba(118, 118, 128, 0.06);
+  --label: #0b1020;
+  --label2: rgba(28, 36, 54, 0.62);
+  --label3: rgba(28, 36, 54, 0.34);
+  --sep: rgba(60, 60, 67, 0.09);
+  --tint: #007aff;
+  --tint2: #4aa3ff;
+  --violet: #7a5cfa;
+  --green: #1aa06a;
+  --amber: #b8730f;
+  --red: #e0352b;
+  --navA: rgba(255, 255, 255, 0.82);
+  --cardShadow: 0 1px 1px rgba(12, 22, 44, 0.04), 0 12px 32px -18px rgba(12, 22, 44, 0.28);
+  --radius: 20px;
+  --spring: cubic-bezier(.34, 1.4, .5, 1);
+  background:
+    radial-gradient(120% 70% at 8% -10%, rgba(0, 122, 255, 0.10), transparent 62%),
+    radial-gradient(110% 65% at 100% 0%, rgba(122, 92, 250, 0.10), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8faff 52%, #ffffff 100%);
+  background-attachment: fixed;
+}
+
+body { background: #ffffff; }
+
+/* --- typography: Apple-like scale, tighter tracking, optical sizing --- */
+.stage, .stage * { font-feature-settings: "ss01" 1, "cv11" 1; }
+.stage h1, .stage .largeTitle, .stage .navTitle {
+  letter-spacing: -0.022em;
+  font-weight: 800;
+}
+.stage h2, .stage h3, .stage .sectionTitle { letter-spacing: -0.014em; font-weight: 700; }
+.stage .num, .stage .statValue, .stage .metric { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* --- glossy glass surfaces --- */
+.appCard, .authCard, .actionSheet, .appList, .barCard, .apptCard, .autoBanner {
+  position: relative;
+  border-radius: var(--radius) !important;
+  background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(246,249,255,.86)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 10px 30px -16px rgba(14, 26, 52, 0.26),
+    0 1px 2px rgba(14, 26, 52, 0.05) !important;
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  transition: transform .34s var(--spring), box-shadow .34s ease, background .2s ease;
+}
+.appCard::after, .authCard::after, .barCard::after, .apptCard::after {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255,255,255,.7), rgba(255,255,255,0) 38%);
+  opacity: .85;
+}
+.appCard:active, .apptCard:active, .appList > *:active { transform: scale(.985); }
+
+/* --- buttons: glossy, springy, 44px minimum --- */
+button, .btn, .authBtn, .primaryBtn, .navIcon, .tabItem, .actionRow {
+  min-height: 44px;
+  border-radius: 14px;
+  transition: transform .24s var(--spring), background .2s ease, box-shadow .24s ease, opacity .2s ease;
+}
+button:active, .btn:active, .authBtn:active { transform: scale(.96); }
+.authBtn, .primaryBtn, .btnPrimary {
+  background: linear-gradient(160deg, #2b93ff, #007aff 46%, #0a63d8) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  box-shadow:
+    0 12px 26px -12px rgba(0, 122, 255, 0.7),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(0, 44, 120, .25) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.navIcon, .tabItem { border-radius: 16px; }
+.tabItem:active, .navIcon:active { background: rgba(0, 122, 255, .10); }
+
+/* --- glossy badges / pills --- */
+.badge, .chip, .pill {
+  border-radius: 999px !important;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+}
+.badge-blue { background: rgba(0,122,255,.12) !important; color: #0064d2 !important; }
+.badge-violet { background: rgba(122,92,250,.14) !important; color: #5b3fd6 !important; }
+
+/* --- navigation + page motion --- */
+.tabbar, .appBottom {
+  background: rgba(255,255,255,.82) !important;
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border-top: 1px solid rgba(60,60,67,.08);
+  box-shadow: 0 -8px 30px -20px rgba(14,26,52,.35);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.appbar {
+  background: rgba(255,255,255,.78) !important;
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid rgba(60,60,67,.07);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@keyframes vm-page-in {
+  from { opacity: 0; transform: translateY(10px) scale(.994); filter: blur(2px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes vm-pop {
+  0% { transform: scale(.92); opacity: 0; }
+  60% { transform: scale(1.015); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes vm-sheen {
+  0% { transform: translateX(-120%) rotate(8deg); }
+  100% { transform: translateX(220%) rotate(8deg); }
+}
+.page, .screenBody, .content > * { animation: vm-page-in .42s var(--spring) both; }
+.sheet, .actionSheet { animation: vm-pop .34s var(--spring) both; }
+
+/* sheen sweep across primary buttons, like the iOS 26 glass highlight */
+.authBtn::before, .primaryBtn::before, .btnPrimary::before {
+  content: ""; position: absolute; top: -40%; left: 0; width: 45%; height: 180%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  animation: vm-sheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --- native-app scrolling & no zoom --- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; }
+.stage, .screenBody, [data-scroll] {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.stage::-webkit-scrollbar, .screenBody::-webkit-scrollbar, [data-scroll]::-webkit-scrollbar { display: none; }
+input, select, textarea { font-size: max(16px, 1em); } /* stops iOS Safari zoom-on-focus */
+
+/* --- compliance strip --- */
+.vm-compliance {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 14px 16px 6px; padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(122,92,250,.10), rgba(0,122,255,.08));
+  border: 1px solid rgba(122, 92, 250, .18);
+  color: #2a2f45; font-size: 12.5px; line-height: 1.45;
+  backdrop-filter: blur(14px) saturate(160%);
+}
+.vm-compliance strong { font-weight: 700; color: #4b31c4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page, .screenBody, .content > *, .sheet, .actionSheet, .authBtn::before { animation: none !important; }
+  .appCard, button { transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .appCard, .authCard, .barCard, .apptCard, .tabbar, .appbar { backdrop-filter: none; background: #fff !important; }
+}
