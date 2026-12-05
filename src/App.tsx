@@ -78,16 +78,43 @@ function smoothPath(pts: number[], w = 320, h = 130) {
 
 /* ==================================================================== */
 
+/**
+ * Government-decision notice, delivered as a native-style notification: it drops
+ * in over the header and removes itself after five seconds (or on tap).
+ */
 function ComplianceNote() {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="vm-compliance" role="note">
-      <ShieldCheck size={15} style={{ flex: "none", marginTop: 1 }} />
-      <span>
-        <strong>Visa decisions are made by government authorities.</strong> VisaMOTion prepares and tracks
-        applications; approval, timing and outcomes are decided solely by the relevant embassy, consulate or
-        immigration authority.
-      </span>
-    </div>
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          className="vm-toast"
+          role="status"
+          initial={{ opacity: 0, y: -18, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -14, scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+          onClick={() => setVisible(false)}
+        >
+          <span className="vm-toastIcon"><ShieldCheck size={17} /></span>
+          <div className="vm-toastText">
+            <b>Government decision notice</b>
+            <p>
+              Visa decisions are made by government authorities. VisaMOTion prepares and tracks applications;
+              approval, timing and outcomes are decided solely by the embassy, consulate or immigration authority.
+            </p>
+          </div>
+          <button className="vm-toastClose" aria-label="Dismiss" onClick={(e) => { e.stopPropagation(); setVisible(false); }}>
+            <X size={15} />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -208,7 +235,6 @@ function Workspace() {
   const [crmQuery, setCrmQuery] = useState("");
   const [message, setMessage] = useState("");
   const [country, setCountry] = useState<(typeof countries)[number] | null>(null);
-  const [allCountries, setAllCountries] = useState(false);
   const [slide, setSlide] = useState(0);
   const [sheet, setSheet] = useState<SheetId>(null);
   const [action, setAction] = useState<null | "add" | "crmAdd">(null);
@@ -714,9 +740,9 @@ function Workspace() {
         })}
       </Card>
 
-      <SectionTitle right={<button onClick={() => { haptic(); setAllCountries(true); }}>All {countries.length} <ChevronRight size={13} /></button>}>Destinations</SectionTitle>
+      <SectionTitle right={<span className="sectionCount">{countries.length} countries</span>}>Destinations</SectionTitle>
       <div className="flagGrid">
-        {countries.slice(0, 8).map((c, i) => (
+        {countries.map((c, i) => (
           <motion.button
             key={c.name}
             className="flagCard"
@@ -1429,26 +1455,6 @@ function Workspace() {
           ))}
         </div>
         <button className="btn wide" onClick={() => copy("hello@firstfly.travel")}><Mail size={15} /> Copy support email</button>
-      </Sheet>
-
-      <Sheet open={allCountries} onClose={() => setAllCountries(false)} title="Destinations" detent="large">
-        <div className="flagGrid">
-          {countries.map((c, i) => (
-            <motion.button
-              key={c.name}
-              className="flagCard"
-              whileTap={{ scale: 0.955 }}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.02 * i, duration: 0.3 }}
-              onClick={() => { haptic(); setAllCountries(false); setCountry(c); }}
-            >
-              <span className="flagCardFlag"><Flag e={c.flag} w={40} /></span>
-              <span className="flagCardBody"><b>{c.name}</b><small>{c.types}</small></span>
-              <span className="flagCardCount">{c.apps}</span>
-            </motion.button>
-          ))}
-        </div>
       </Sheet>
 
       <Sheet open={sheet === "install"} onClose={() => setSheet(null)} title="Install VisaMOTion" detent="medium">
