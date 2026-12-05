@@ -598,54 +598,26 @@ function Workspace() {
         </div>
       </div>
 
-      <motion.section
-        className="heroPro"
-        initial={{ opacity: 0, y: 16, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.5, ease: [0.34, 1.28, 0.5, 1] }}
-      >
-        <span className="heroProSheen" aria-hidden="true" />
-        <span className="heroProOrb heroProOrbA" aria-hidden="true" />
-        <span className="heroProOrb heroProOrbB" aria-hidden="true" />
-
-        <div className="heroProTop">
-          <span className="heroProPill"><Sparkles size={11} /> Visa workspace</span>
-          <span className="heroProLive"><i /> Live</span>
-        </div>
-
-        <h2>{agency.name}</h2>
-        <p className="heroProSub">Every case, every message, one calm place.</p>
-
-        <div className="heroProStats">
-          {[
-            { k: "Files", v: metrics.apps, to: "crm" as ScreenId },
-            { k: "Approved", v: metrics.approved, to: "reports" as ScreenId },
-            { k: "Unread", v: unreadTotal, to: "inbox" as ScreenId },
-          ].map((stat, i) => (
-            <motion.button
-              key={stat.k}
-              className="heroStat"
-              whileTap={{ scale: 0.96 }}
-              onClick={() => { haptic(); go(stat.to); }}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.12 + i * 0.07, duration: 0.4 }}
-            >
-              <b>{stat.v}</b>
-              <small>{stat.k}</small>
-            </motion.button>
-          ))}
-        </div>
-
-        <div className="heroProActions">
-          <button className="heroProCta" onClick={() => { haptic(); go("crm"); }}>
-            Open pipeline <ChevronRight size={16} />
-          </button>
-          <button className="heroProGhost" onClick={() => { haptic(); go("inbox"); }} aria-label="Open inbox">
-            <MessageCircle size={17} />
-          </button>
-        </div>
-      </motion.section>
+      <div className="quickStats">
+        {[
+          { k: "Active files", v: metrics.apps, to: "crm" as ScreenId, tint: "blue" },
+          { k: "Approved", v: metrics.approved, to: "reports" as ScreenId, tint: "violet" },
+          { k: "Unread", v: unreadTotal, to: "inbox" as ScreenId, tint: "green" },
+        ].map((stat, i) => (
+          <motion.button
+            key={stat.k}
+            className={`quickStat ${stat.tint}`}
+            whileTap={{ scale: 0.96 }}
+            onClick={() => { haptic(); go(stat.to); }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 + i * 0.06, duration: 0.36, ease: [0.34, 1.3, 0.5, 1] }}
+          >
+            <b>{stat.v}</b>
+            <small>{stat.k}</small>
+          </motion.button>
+        ))}
+      </div>
 
       {nextAppt && (
         <>
@@ -711,7 +683,7 @@ function Workspace() {
         })}
       </Card>
 
-      <SectionTitle right={<span className="sectionCount">{countries.length} countries</span>}>Destinations</SectionTitle>
+      <SectionTitle right={<span className="sectionCount">{countries.length} countries · live</span>}>Destinations</SectionTitle>
       <div className="flagGrid">
         {countries.map((c, i) => (
           <motion.button
@@ -723,12 +695,15 @@ function Workspace() {
             transition={{ delay: 0.03 * i, duration: 0.34, ease: [0.34, 1.3, 0.5, 1] }}
             onClick={() => { haptic(); setCountry(c); }}
           >
-            <span className="flagCardFlag"><Flag e={c.flag} w={40} /></span>
+            <span className="flagCardFlag"><Flag e={c.flag} w={46} /></span>
             <span className="flagCardBody">
               <b>{c.name}</b>
               <small>{c.types}</small>
+              <span className="flagCardMeta">
+                <i className="flagDot" /> {c.apps} live files
+              </span>
             </span>
-            <span className="flagCardCount">{c.apps}</span>
+            <ChevronRight size={15} className="flagCardChev" />
           </motion.button>
         ))}
       </div>
