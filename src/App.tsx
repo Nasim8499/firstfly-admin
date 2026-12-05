@@ -584,23 +584,6 @@ function Workspace() {
     </motion.div>
   );
 
-  const heroSlides = [
-    { tag: "AGENCY OVERVIEW", t: agency.name, s: "Every case, every message.", cta: "Open profile", to: "settings" as ScreenId, kind: "spark" },
-    { tag: "VISA CRM", t: `${metrics.apps} active files in view`, s: `${roster.length} clients · ${metrics.approved} approved`, cta: "Open CRM", to: "crm" as ScreenId, kind: "bars" },
-    { tag: "INBOX", t: `${unreadTotal} unread conversations`, s: "WhatsApp, Messenger, portal.", cta: "Open inbox", to: "inbox" as ScreenId, kind: "donut" },
-    { tag: "REPORTS", t: "Approvals trending up", s: "Analytics with CSV export.", cta: "Open reports", to: "reports" as ScreenId, kind: "line" },
-    { tag: "AUTOMATION", t: "Follow-ups run themselves", s: "Reminders that run themselves.", cta: "Open automation", to: "automation" as ScreenId, kind: "rings" },
-  ];
-
-  const [heroPaused, setHeroPaused] = useState(false);
-  useEffect(() => {
-    if (heroPaused) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setSlide((i) => (i + 1) % heroSlides.length), 5400);
-    return () => window.clearInterval(timer);
-  }, [heroPaused, heroSlides.length]);
-
-
   const HomeScreen = (
     <motion.div key="home" initial={{ opacity: 0, x: 14 * dir.current }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.26 }} className="page">
       <div className="largeTitle">
@@ -615,66 +598,54 @@ function Workspace() {
         </div>
       </div>
 
-      <div
-        className="hero"
-        onPointerEnter={() => setHeroPaused(true)}
-        onPointerLeave={() => setHeroPaused(false)}
-        onTouchStart={(e) => { setHeroPaused(true); setTouchX(e.touches[0].clientX); }}
-        onTouchEnd={(e) => {
-          const dx = e.changedTouches[0].clientX - touchX;
-          if (Math.abs(dx) > 45) setSlide((slide + (dx < 0 ? 1 : heroSlides.length - 1)) % heroSlides.length);
-          setHeroPaused(false);
-        }}
+      <motion.section
+        className="heroPro"
+        initial={{ opacity: 0, y: 16, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: [0.34, 1.28, 0.5, 1] }}
       >
-        <div className="heroTop">
-          <span className="heroTag"><Sparkles size={11} /> {heroSlides[slide].tag}</span>
-          <span className="heroPage">0{slide + 1} / 0{heroSlides.length}</span>
+        <span className="heroProSheen" aria-hidden="true" />
+        <span className="heroProOrb heroProOrbA" aria-hidden="true" />
+        <span className="heroProOrb heroProOrbB" aria-hidden="true" />
+
+        <div className="heroProTop">
+          <span className="heroProPill"><Sparkles size={11} /> Visa workspace</span>
+          <span className="heroProLive"><i /> Live</span>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide}
-            initial={{ opacity: 0, y: 10, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, filter: "none" }}
-            exit={{ opacity: 0, y: -8, filter: "blur(3px)" }}
-            transition={{ duration: 0.34, ease: [0.34, 1.3, 0.5, 1] }}
-            className="heroBody"
-          >
-            <div className="heroCopy">
-              <h2>{heroSlides[slide].t}</h2>
-              <p>{heroSlides[slide].s}</p>
-            </div>
-            <HeroArt kind={heroSlides[slide].kind} />
-          </motion.div>
-        </AnimatePresence>
+        <h2>{agency.name}</h2>
+        <p className="heroProSub">Every case, every message, one calm place.</p>
 
-        <button
-          className="heroLink"
-          onClick={(e) => { e.stopPropagation(); go(heroSlides[slide].to); }}
-        >
-          {heroSlides[slide].cta} <ChevronRight size={14} />
-        </button>
-        <div className="heroGlow" />
-        <div className="heroDots">
-          {heroSlides.map((_, i) => (
-            <button
-              key={i}
-              aria-label={`Slide ${i + 1}`}
-              onClick={(e) => { e.stopPropagation(); setSlide(i); }}
-              className={slide === i ? "sel" : ""}
+        <div className="heroProStats">
+          {[
+            { k: "Files", v: metrics.apps, to: "crm" as ScreenId },
+            { k: "Approved", v: metrics.approved, to: "reports" as ScreenId },
+            { k: "Unread", v: unreadTotal, to: "inbox" as ScreenId },
+          ].map((stat, i) => (
+            <motion.button
+              key={stat.k}
+              className="heroStat"
+              whileTap={{ scale: 0.96 }}
+              onClick={() => { haptic(); go(stat.to); }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12 + i * 0.07, duration: 0.4 }}
             >
-              {slide === i && <motion.i layoutId="heroDot" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-            </button>
+              <b>{stat.v}</b>
+              <small>{stat.k}</small>
+            </motion.button>
           ))}
         </div>
-        <div className="heroProgress" key={`p-${slide}-${heroPaused}`}>
-          <motion.span
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: heroPaused ? 0.35 : 1 }}
-            transition={{ duration: heroPaused ? 0.3 : 5.2, ease: "linear" }}
-          />
+
+        <div className="heroProActions">
+          <button className="heroProCta" onClick={() => { haptic(); go("crm"); }}>
+            Open pipeline <ChevronRight size={16} />
+          </button>
+          <button className="heroProGhost" onClick={() => { haptic(); go("inbox"); }} aria-label="Open inbox">
+            <MessageCircle size={17} />
+          </button>
         </div>
-      </div>
+      </motion.section>
 
       {nextAppt && (
         <>

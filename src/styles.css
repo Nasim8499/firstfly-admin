@@ -1607,3 +1607,86 @@ input, .search { min-height: 46px; }
 .flagCardBody small { font-size: 11.5px; }
 .flagCard { min-height: 72px; }
 .appCard, .barCard, .apptCard { font-size: 15px; }
+
+/* --- premium hero section (replaces the sliding banner) --- */
+.heroPro {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 14px 16px 4px; padding: 18px 18px 16px;
+  border-radius: 26px; color: #fff;
+  background:
+    radial-gradient(120% 120% at 12% -20%, #4aa3ff 0%, transparent 58%),
+    radial-gradient(120% 120% at 100% 0%, #7a5cfa 0%, transparent 55%),
+    linear-gradient(155deg, #0a63d8 0%, #007aff 46%, #5b46e0 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -22px 44px -30px rgba(0, 0, 0, 0.5) inset,
+    0 26px 50px -26px rgba(10, 40, 110, 0.55);
+}
+.heroProSheen {
+  position: absolute; inset: -40% -30% auto -30%; height: 78%; z-index: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0));
+  transform: rotate(-9deg); pointer-events: none;
+}
+.heroProOrb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+.heroProOrbA {
+  width: 190px; height: 190px; right: -58px; top: -74px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.42), rgba(255,255,255,0) 68%);
+  filter: blur(2px); animation: vm-float 9s ease-in-out infinite;
+}
+.heroProOrbB {
+  width: 130px; height: 130px; left: -46px; bottom: -64px;
+  background: radial-gradient(circle at 40% 40%, rgba(255,255,255,.26), rgba(255,255,255,0) 70%);
+  animation: vm-float 11s ease-in-out infinite reverse;
+}
+@keyframes vm-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6px, 8px, 0) scale(1.06); }
+}
+.heroProTop { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; }
+.heroProPill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 11px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(10px);
+}
+.heroProLive { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 650; opacity: .92; }
+.heroProLive i {
+  width: 7px; height: 7px; border-radius: 50%; background: #6ef0b0;
+  box-shadow: 0 0 0 3px rgba(110, 240, 176, 0.22); animation: vm-pulse 2.2s ease-in-out infinite;
+}
+@keyframes vm-pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+.heroPro h2 {
+  position: relative; z-index: 2; margin: 14px 0 4px;
+  font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em;
+  text-shadow: 0 1px 12px rgba(4, 24, 66, 0.28);
+}
+.heroProSub { position: relative; z-index: 2; margin: 0; font-size: 13px; opacity: .9; }
+.heroProStats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 14px; }
+.heroStat {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
+  padding: 10px 11px; min-height: 62px; border-radius: 16px; text-align: left;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: transform .26s var(--spring), background .2s ease;
+}
+.heroStat:active { transform: scale(.96); background: rgba(255, 255, 255, 0.24); }
+.heroStat b { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.heroStat small { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; opacity: .82; }
+.heroProActions { position: relative; z-index: 2; display: flex; gap: 9px; }
+.heroProCta {
+  flex: 1; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 16px; font-size: 15px; font-weight: 750; letter-spacing: -0.01em;
+  color: #0a3d8f; background: #fff;
+  box-shadow: 0 10px 22px -12px rgba(0, 20, 60, 0.55), inset 0 -1px 0 rgba(10, 40, 100, 0.12);
+}
+.heroProCta:active { transform: scale(.975); }
+.heroProGhost {
+  width: 50px; min-height: 50px; display: grid; place-items: center; border-radius: 16px;
+  color: #fff; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+}
+.heroProGhost:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .heroProOrbA, .heroProOrbB, .heroProLive i { animation: none; }
+}
