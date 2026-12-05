@@ -1690,3 +1690,43 @@ input, .search { min-height: 46px; }
 @media (prefers-reduced-motion: reduce) {
   .heroProOrbA, .heroProOrbB, .heroProLive i { animation: none; }
 }
+
+/* --- cream canvas restored (eye-catching warm white, not flat white) --- */
+.stage {
+  --bg: #f6f2ea;
+  --bg2: #f1ebe0;
+  --card: #fffdf9;
+  --cardA: rgba(255, 253, 249, 0.92);
+  --sep: rgba(90, 74, 48, 0.12);
+  background:
+    radial-gradient(120% 68% at 6% -12%, rgba(255, 214, 138, 0.30), transparent 60%),
+    radial-gradient(110% 62% at 100% -4%, rgba(0, 122, 255, 0.16), transparent 58%),
+    radial-gradient(90% 60% at 50% 108%, rgba(122, 92, 250, 0.12), transparent 62%),
+    linear-gradient(180deg, #fdfaf3 0%, #f6f2ea 46%, #f2ece1 100%);
+  background-attachment: fixed;
+}
+body { background: #f6f2ea; }
+
+/* warm glass cards on the cream canvas */
+.appCard, .authCard, .barCard, .apptCard, .appList, .actionSheet, .autoBanner {
+  background: linear-gradient(160deg, rgba(255, 253, 249, 0.98), rgba(250, 246, 238, 0.9)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.98) inset,
+    0 12px 30px -18px rgba(74, 56, 26, 0.30),
+    0 1px 2px rgba(74, 56, 26, 0.06) !important;
+}
+.flagCard {
+  background: linear-gradient(160deg, #fffefb, #fbf6ec);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 10px 26px -18px rgba(74, 56, 26, 0.34);
+}
+.flagCardFlag { background: linear-gradient(160deg, #fffdf7, #f4eee2); }
+.tabbar, .appBottom { background: rgba(250, 246, 238, 0.86) !important; }
+.appbar { background: rgba(250, 246, 238, 0.82) !important; }
+.vm-toast { background: rgba(255, 253, 249, 0.92); }
+
+/* extra pop so the cream reads rich rather than washed out */
+.heroPro { box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 -22px 44px -30px rgba(0,0,0,.5) inset, 0 30px 60px -28px rgba(10, 40, 110, 0.6); }
+.heroStat b { text-shadow: 0 1px 10px rgba(4, 24, 66, 0.25); }
+.badge-blue, .flagCardCount { box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
