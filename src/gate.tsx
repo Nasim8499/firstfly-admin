@@ -54,7 +54,7 @@ export function Splash({ intro = false }: { intro?: boolean }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          Visa Agency Workspace
+          VisaMOTion
         </motion.p>
         <motion.div className="splashBar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
           <motion.i
