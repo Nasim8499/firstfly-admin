@@ -208,6 +208,7 @@ function Workspace() {
   const [crmQuery, setCrmQuery] = useState("");
   const [message, setMessage] = useState("");
   const [country, setCountry] = useState<(typeof countries)[number] | null>(null);
+  const [allCountries, setAllCountries] = useState(false);
   const [slide, setSlide] = useState(0);
   const [sheet, setSheet] = useState<SheetId>(null);
   const [action, setAction] = useState<null | "add" | "crmAdd">(null);
@@ -558,11 +559,11 @@ function Workspace() {
   );
 
   const heroSlides = [
-    { tag: "AGENCY OVERVIEW", t: agency.name, s: "Your global visa partner · every case, every message, one glass workspace.", cta: "Open profile", to: "settings" as ScreenId, kind: "spark" },
-    { tag: "VISA CRM", t: `${metrics.apps} active files in view`, s: `${roster.length} clients tracked · ${metrics.approved} approved this cycle`, cta: "Open CRM", to: "crm" as ScreenId, kind: "bars" },
-    { tag: "INBOX", t: `${unreadTotal} unread conversations`, s: "WhatsApp, Messenger and the client portal land in one thread list.", cta: "Open inbox", to: "inbox" as ScreenId, kind: "donut" },
-    { tag: "REPORTS", t: "Approvals trending up", s: "Period-over-period analytics with one-tap CSV export.", cta: "Open reports", to: "reports" as ScreenId, kind: "line" },
-    { tag: "AUTOMATION", t: "Follow-ups run themselves", s: "Event-driven reminders, checklists and an execution ledger.", cta: "Open automation", to: "automation" as ScreenId, kind: "rings" },
+    { tag: "AGENCY OVERVIEW", t: agency.name, s: "Every case, every message.", cta: "Open profile", to: "settings" as ScreenId, kind: "spark" },
+    { tag: "VISA CRM", t: `${metrics.apps} active files in view`, s: `${roster.length} clients · ${metrics.approved} approved`, cta: "Open CRM", to: "crm" as ScreenId, kind: "bars" },
+    { tag: "INBOX", t: `${unreadTotal} unread conversations`, s: "WhatsApp, Messenger, portal.", cta: "Open inbox", to: "inbox" as ScreenId, kind: "donut" },
+    { tag: "REPORTS", t: "Approvals trending up", s: "Analytics with CSV export.", cta: "Open reports", to: "reports" as ScreenId, kind: "line" },
+    { tag: "AUTOMATION", t: "Follow-ups run themselves", s: "Reminders that run themselves.", cta: "Open automation", to: "automation" as ScreenId, kind: "rings" },
   ];
 
   const [heroPaused, setHeroPaused] = useState(false);
@@ -713,15 +714,28 @@ function Workspace() {
         })}
       </Card>
 
-      <SectionTitle right={<button onClick={() => setCountry(countries[0])}>See all <ChevronRight size={13} /></button>}>Destinations</SectionTitle>
-      <div className="countryGrid">
-        {countries.slice(0, 6).map((c) => (
-          <motion.button key={c.name} className="countryCard" whileTap={{ scale: 0.96 }} onClick={() => { haptic(); setCountry(c); }}>
-            <Flag e={c.flag} w={22} /><b>{c.name}</b><small>{c.apps} files</small>
+      <SectionTitle right={<button onClick={() => { haptic(); setAllCountries(true); }}>All {countries.length} <ChevronRight size={13} /></button>}>Destinations</SectionTitle>
+      <div className="flagGrid">
+        {countries.slice(0, 8).map((c, i) => (
+          <motion.button
+            key={c.name}
+            className="flagCard"
+            whileTap={{ scale: 0.955 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.03 * i, duration: 0.34, ease: [0.34, 1.3, 0.5, 1] }}
+            onClick={() => { haptic(); setCountry(c); }}
+          >
+            <span className="flagCardFlag"><Flag e={c.flag} w={40} /></span>
+            <span className="flagCardBody">
+              <b>{c.name}</b>
+              <small>{c.types}</small>
+            </span>
+            <span className="flagCardCount">{c.apps}</span>
           </motion.button>
         ))}
       </div>
-      <div className="groupFooter" style={{ paddingTop: 16 }}>Sample data. No live visa rules, fees or accounts connected.</div>
+      <div className="groupFooter" style={{ paddingTop: 14 }}>Sample data.</div>
     </motion.div>
   );
 
@@ -1415,6 +1429,26 @@ function Workspace() {
           ))}
         </div>
         <button className="btn wide" onClick={() => copy("hello@firstfly.travel")}><Mail size={15} /> Copy support email</button>
+      </Sheet>
+
+      <Sheet open={allCountries} onClose={() => setAllCountries(false)} title="Destinations" detent="large">
+        <div className="flagGrid">
+          {countries.map((c, i) => (
+            <motion.button
+              key={c.name}
+              className="flagCard"
+              whileTap={{ scale: 0.955 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.02 * i, duration: 0.3 }}
+              onClick={() => { haptic(); setAllCountries(false); setCountry(c); }}
+            >
+              <span className="flagCardFlag"><Flag e={c.flag} w={40} /></span>
+              <span className="flagCardBody"><b>{c.name}</b><small>{c.types}</small></span>
+              <span className="flagCardCount">{c.apps}</span>
+            </motion.button>
+          ))}
+        </div>
       </Sheet>
 
       <Sheet open={sheet === "install"} onClose={() => setSheet(null)} title="Install VisaMOTion" detent="medium">

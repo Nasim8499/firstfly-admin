@@ -1536,3 +1536,38 @@ input, select, textarea { font-size: max(16px, 1em); } /* stops iOS Safari zoom-
   background: rgba(255,255,255,.22); overflow: hidden; z-index: 2;
 }
 .heroProgress span { display: block; height: 100%; width: 100%; transform-origin: left center; background: rgba(255,255,255,.9); border-radius: 2px; }
+
+/* --- country flag cards + SwiftUI-scale controls --- */
+.flagGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px; }
+.flagCard {
+  display: flex; align-items: center; gap: 11px; width: 100%; min-height: 66px;
+  padding: 12px 13px; text-align: left;
+  border-radius: 20px; background: #fff;
+  border: 1px solid rgba(60, 60, 67, 0.07);
+  box-shadow: 0 1px 1px rgba(12, 22, 44, 0.04), 0 10px 26px -18px rgba(12, 22, 44, 0.32);
+  transition: transform .28s var(--spring), box-shadow .28s ease;
+}
+.flagCard:active { transform: scale(.955); box-shadow: 0 2px 8px -4px rgba(12,22,44,.3); }
+.flagCardFlag {
+  width: 44px; height: 44px; flex: none; border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(160deg, #f2f7ff, #eef1ff);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(12,22,44,.06);
+}
+.flagCardFlag svg { border-radius: 3px; box-shadow: 0 1px 3px rgba(12,22,44,.18); }
+.flagCardBody { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.flagCardBody b { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flagCardBody small { font-size: 10.5px; color: var(--label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flagCardCount {
+  margin-left: auto; flex: none; min-width: 30px; height: 24px; padding: 0 8px; border-radius: 999px;
+  display: grid; place-items: center; font-size: 11.5px; font-weight: 700;
+  color: #0064d2; background: rgba(0, 122, 255, .12);
+}
+
+/* bigger, SwiftUI-style controls everywhere */
+.chips button, .chip, .segmented button { min-height: 40px; padding-left: 16px; padding-right: 16px; border-radius: 999px; }
+.sectionTitle button, .heroLink, .linkBtn { min-height: 40px; padding: 0 14px; border-radius: 12px; }
+.authBtn, .primaryBtn, .btnPrimary, .installBtn { min-height: 54px; font-size: 16px; border-radius: 16px; }
+.navIcon { min-width: 44px; min-height: 44px; }
+.tabItem { min-height: 52px; }
+input, .search { min-height: 46px; }
+.sheetRow, .actionRow { min-height: 56px; }
