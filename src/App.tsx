@@ -78,41 +78,6 @@ function smoothPath(pts: number[], w = 320, h = 130) {
 
 /* ==================================================================== */
 
-function ComplianceNote() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), 5000);
-    return () => window.clearTimeout(timer);
-  }, []);
-  return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          className="vm-toast"
-          role="status"
-          initial={{ opacity: 0, y: -18, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -14, scale: 0.97 }}
-          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-          onClick={() => setVisible(false)}
-        >
-          <span className="vm-toastIcon"><ShieldCheck size={17} /></span>
-          <div className="vm-toastText">
-            <b>Government decision notice</b>
-            <p>
-              Visa decisions are made by government authorities. VisaMOTion prepares and tracks applications;
-              approval, timing and outcomes are decided solely by the embassy, consulate or immigration authority.
-            </p>
-          </div>
-          <button className="vm-toastClose" aria-label="Dismiss" onClick={(e) => { e.stopPropagation(); setVisible(false); }}>
-            <X size={15} />
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 function Workspace() {
   const session = useAuth();
   /* ---------- persisted (server-backed) ---------- */
@@ -1793,7 +1758,6 @@ function Workspace() {
             </motion.div>
           </div>
         )}
-        {!fullBleed && <ComplianceNote />}
         {content}
       </div>
 
