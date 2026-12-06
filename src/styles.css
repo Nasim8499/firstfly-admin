@@ -1386,3 +1386,135 @@ button, .tab, .countryCard, .navIcon { -webkit-user-select: none; user-select: n
 
 /* sheets and the tab bar get the softer native shadow */
 .tabbar { box-shadow: 0 -10px 30px -22px rgba(24, 30, 45, 0.45); }
+
+/* ==========================================================================
+   FreeMilk.ai theme — milk cream canvas, white 24px cards, black pill
+   actions, soft sky/mint/peach accents, frosted glass sheets.
+   Layered last so it restyles every screen without touching layout.
+   ========================================================================== */
+
+.stage {
+  --bg: #fffbf2;
+  --bg2: #fbf6ec;
+  --card: #ffffff;
+  --cardA: rgba(255, 255, 255, 0.94);
+  --fill: rgba(17, 17, 17, 0.06);
+  --fill2: rgba(17, 17, 17, 0.035);
+  --label: #111111;
+  --label2: #6b6560;
+  --label3: rgba(107, 101, 96, 0.45);
+  --sep: #eae3d8;
+  --tint: #111111;
+  --tint2: #3a3a3a;
+  --violet: #8e7ad6;
+  --green: #2fb457;
+  --amber: #c08a2e;
+  --red: #d94b3f;
+  --navA: rgba(255, 251, 242, 0.82);
+  --cardShadow: 0 1px 2px rgba(24, 20, 12, 0.04), 0 10px 26px -16px rgba(24, 20, 12, 0.18);
+  background:
+    radial-gradient(900px 520px at 2% -10%, rgba(142, 203, 245, 0.30), transparent 60%),
+    radial-gradient(760px 460px at 100% 0%, rgba(255, 217, 179, 0.34), transparent 58%),
+    radial-gradient(820px 520px at 60% 104%, rgba(168, 230, 176, 0.26), transparent 60%),
+    linear-gradient(180deg, #fffdf7 0%, #fffbf2 52%, #fbf6ec 100%);
+  background-attachment: fixed;
+}
+body { background: #fffbf2; }
+
+/* cards: white, 24px radius, hairline, soft shadow */
+.card, .barCard, .appCard, .apptCard, .authCard, .appList, .actionSheet, .autoBanner, .countryCard, .thread, .group {
+  border-radius: 24px !important;
+  background: #ffffff !important;
+  border: 1px solid #eae3d8 !important;
+  box-shadow: 0 1px 2px rgba(24, 20, 12, 0.04), 0 12px 28px -20px rgba(24, 20, 12, 0.22) !important;
+  transition: transform .28s cubic-bezier(.34, 1.4, .5, 1), box-shadow .28s ease;
+}
+.card:active, .countryCard:active, .apptCard:active { transform: scale(.985); }
+
+/* typography */
+.stage h1, .stage h2, .stage h3, .largeTitle h1, .navTitle { color: #111111; letter-spacing: -0.028em; }
+.stage p, .stage small, .groupFooter, .eyebrow { color: #6b6560; }
+
+/* primary actions: black pill */
+.authBtn, .primaryBtn, .btnPrimary, .installBtn, .heroCta {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #111111 !important;
+  border-radius: 999px !important;
+  min-height: 54px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 26px -16px rgba(17, 17, 17, 0.55) !important;
+}
+.authBtn:active, .primaryBtn:active, .btnPrimary:active { transform: scale(.97); }
+
+/* secondary actions: warm milk fill, black text */
+.heroLink, .linkBtn, .sectionTitle button, .chips button, .chip {
+  background: #f3efe8 !important;
+  color: #111111 !important;
+  border: 1px solid #eae3d8 !important;
+  border-radius: 999px !important;
+  min-height: 40px;
+  font-weight: 650;
+}
+.chip.active, .chips button.active, .tab.active { background: #111111 !important; color: #fff !important; }
+
+/* soft accent washes instead of saturated gradients */
+.hero {
+  background: linear-gradient(150deg, #eaf6ff 0%, #f2fdf4 46%, #fff2e6 100%) !important;
+  border: 1px solid #eae3d8 !important;
+  border-radius: 28px !important;
+  color: #111111 !important;
+  box-shadow: 0 18px 40px -30px rgba(24, 20, 12, 0.35) !important;
+}
+.hero h2 { color: #111111; }
+.hero p { color: #6b6560; }
+.heroTag { background: rgba(255, 255, 255, 0.72) !important; color: #111111 !important; border: 1px solid #eae3d8; }
+.heroLink { background: #ffffff !important; }
+.heroGlow { opacity: .35; }
+.heroPlane { color: #111111; opacity: .08; }
+
+/* success + status colors */
+.badge-green { background: rgba(47, 180, 87, 0.12) !important; color: #1f8c43 !important; }
+.badge-blue { background: rgba(142, 203, 245, 0.24) !important; color: #1f6f9c !important; }
+.badge-amber { background: rgba(255, 217, 179, 0.42) !important; color: #97642a !important; }
+.badge-violet { background: rgba(142, 122, 214, 0.16) !important; color: #5b4aa8 !important; }
+
+/* chrome: milk glass */
+.appbar.solid, .tabbar {
+  background: rgba(255, 251, 242, 0.78) !important;
+  -webkit-backdrop-filter: saturate(1.7) blur(26px);
+  backdrop-filter: saturate(1.7) blur(26px);
+  border-color: #eae3d8 !important;
+}
+.tabbar { box-shadow: 0 -12px 30px -24px rgba(24, 20, 12, 0.4); }
+.tab.active { color: #111111 !important; }
+
+/* frosted glass sheets and popups */
+.sheet, .actionSheet, .sheetCard, .modal, .actionGroup {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid #eae3d8 !important;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -20px 50px -30px rgba(24, 20, 12, 0.45) !important;
+}
+.actionScrim, .scrim { background: rgba(17, 17, 17, 0.24) !important; }
+
+/* inputs */
+input, textarea, select, .search {
+  background: #ffffff !important;
+  border: 1px solid #eae3d8 !important;
+  border-radius: 16px !important;
+  color: #111111 !important;
+}
+input::placeholder, textarea::placeholder { color: #9c958d; }
+.search { border-radius: 999px !important; }
+
+/* avatars and icon wells pick up the soft palette */
+.avatar { border: 1px solid #eae3d8; }
+.verifiedDot { background: #2fb457 !important; color: #fff !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .appbar.solid, .tabbar, .sheet, .actionSheet { background: #fffbf2 !important; backdrop-filter: none; }
+}
